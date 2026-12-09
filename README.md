@@ -63,19 +63,19 @@ Developers maintaining dynamic GitHub profile READMEs face brittle tooling chain
 ```mermaid
 graph TD
     subgraph Triggers ["Invocation Interfaces"]
-        GHAction["GitHub Action (`action.yml` -> `dist/index.js`)"]
-        CLI["CLI Tool (`bin/cli.js` / `npm test`)"]
+        GHAction["GitHub Action (action.yml -> dist/index.js)"]
+        CLI["CLI Tool (bin/cli.js / npm test)"]
     end
 
-    subgraph Fetchers ["Telemetry Aggregation (`src/fetcher.js` & Platform Clients)"]
+    subgraph Fetchers ["Telemetry Aggregation (src/fetcher.js & Platform Clients)"]
         GH["GitHub GraphQL v4 + REST Fallback"]
         CP["LeetCode GraphQL + GFG + HackerRank + Duolingo APIs"]
     end
 
-    subgraph Renderers ["Zero-Browser Vector Engines (`src/isometric.js`, `src/visualizers/*`)"]
-        Theme["Theme Resolver (`src/themes.js` · `pearl-neon` Default)"]
-        Engine["14 Vector Generators (`3d-city` .. `chart`)"]
-        Out["Static `.svg` Assets -> Profile Repo `assets/` + Action Outputs"]
+    subgraph Renderers ["Zero-Browser Vector Engines (src/isometric.js, src/visualizers/*)"]
+        Theme["Theme Resolver (src/themes.js · pearl-neon Default)"]
+        Engine["14 Vector Generators (3d-city .. chart)"]
+        Out["Static .svg Assets -> Profile Repo assets/ + Action Outputs"]
     end
 
     GHAction --> GH
@@ -114,9 +114,9 @@ graph TD
 
 ```mermaid
 flowchart LR
-    Cron["1. Schedule / Push GitHub Action (`action.yml`)"] --> Fetch["2. Fetch GitHub + LeetCode/GFG/HR/Duolingo"]
-    Fetch --> Render["3. Generate 14 Patterned SVGs (`src/visualizers/`)"]
-    Render --> Commit["4. Write Static SVGs to Profile `assets/`"]
+    Cron["1. Schedule / Push GitHub Action (action.yml)"] --> Fetch["2. Fetch GitHub + LeetCode/GFG/HR/Duolingo"]
+    Fetch --> Render["3. Generate 14 Patterned SVGs (src/visualizers/)"]
+    Render --> Commit["4. Write Static SVGs to Profile assets/"]
 ```
 
 ### ⚡ GitHub Action Workflow & CLI Quickstart:
